@@ -13,8 +13,4 @@
 
 没有读到依据、无法核实、推理不符或只看到主题相近时，直接写“暂无明确对应”。不要把自己刚写的总结包装成模型，也不要为找模型延迟交付。用户现场起的名字可以原样保留在引文里，不能当成已有模型写入卡片的整理区。
 
-## 一个判断示例
-
-“以后早点准备”只表达意愿，不能据此说用户用到了实施意图。“每当周五关电脑前，我就写下周一第一步”把具体情境和行动连起来，这一步可对应实施意图（Implementation Intentions）。[Gollwitzer，1999，Implementation Intentions: Strong Effects of Simple Plans](https://www.socmot.uni-konstanz.de/sites/default/files/99_Gollwitzer_Implementation_Intentions.pdf)
-
-示例仅用于校准判断。不能因为用户提到计划，就照搬这个模型。
+按实际思考过程判断匹配，不能仅凭主题词判断用户用了某个模型。
