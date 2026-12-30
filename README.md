@@ -10,27 +10,54 @@ npx -y skills add itsrichardfu/fh-skills -g --skill "*"
 
 这是全局安装，装好后可以跨项目使用。确认前检查安装列表，已有同名定制版时请先取消，避免覆盖。若提示额外安装 `find-skills`，可以选 `No`。
 
-## 选择你想用的技能
+## 三个技能怎么调用
 
-[**fh-reading-filter**](skills/fh-reading-filter/SKILL.md) **FH Reading Filter · 阅读漏斗**　发来文章、视频或播客，先判断值不值得看、只看哪段、什么时候看。多份材料也可以一起筛。
+装好后开一个新对话，告诉 AI 你想做什么。三个技能都能独立使用，没有知识库也能开始。**想先筛选，发材料时加一句「值得看吗？」** 只发链接不会自动启动阅读漏斗。
 
-[**fh-note**](skills/fh-note/SKILL.md) **高频单点笔记内化**　帮你把一条随手记、一段摘录或一次经历整理成自己的知识卡。
+```mermaid
+flowchart TB
+    A(["发来材料，说明你的目的"])
+    A -->|值得看吗？| F["fh-reading-filter · 阅读漏斗<br/>给出理由、重点和阅读时机"]
+    A -->|已经选好内容| C{"接下来想做什么？"}
+    F -->|只想筛选| S["到这里就好<br/>不自动保存或排期"]
+    F -.->|选好内容，想继续| C
+    C -->|想通一个观点| N["fh-note<br/>整理一张知识卡"]
+    C -->|系统学一个主题| L["fh-learning<br/>带着问题学和练"]
+    classDef filter fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+    classDef note fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef learn fill:#f3e8ff,stroke:#7e22ce,color:#581c87
+    class F filter
+    class N note
+    class L learn
+```
 
-[**fh-learning**](skills/fh-learning/SKILL.md) **自适应深度学习**　先帮你想清楚一个问题值不值得现在学，再从你已经会的地方往下讲。
+虚线表示筛选后可以继续做卡或深学。可以在同一条消息里说完，也可以看完建议再决定。
 
-装好后开一个新对话，按你想做的事选一句试试。没有知识库也可以开始。
+| 想做的事 | 可以直接这样说 |
+| --- | --- |
+| [先筛选](skills/fh-reading-filter/SKILL.md) | 用 fh-reading-filter 筛一下这三篇，我只有五分钟，先看哪一段？ |
+| [直接做卡](skills/fh-note/SKILL.md) | 用 fh-note 帮我消化这句话，先给我看草稿。 |
+| [直接深学](skills/fh-learning/SKILL.md) | 用 fh-learning 带我练习访谈追问。 |
+| 先筛再做卡 | 先用 fh-reading-filter 挑一个对我有用的观点，再用 fh-note 帮我想透它。 |
+| 先筛再深学 | 先用 fh-reading-filter 找出最值得练的一段，有合适的再用 fh-learning 带我练。 |
 
 ### fh-reading-filter 帮你决定要不要看
 
 > 用 fh-reading-filter 看看这篇文章。我明天要做用户访谈，只有五分钟，哪段最值得读？
 
-附上链接、正文或逐字稿即可。也可以只说「这几篇值得看吗」。能否读取链接取决于你的 AI 助手。只有标题时，它会说明缺少什么。筛选本身不会保存材料或安排提醒。
+附上链接、正文或逐字稿即可。阅读漏斗会建议**通读、只看这一段、留待探索、可以跳过**，或说明**暂无法判断**。暂时用不上但能让你好奇的内容，可以留待探索，不必给自己定期限。
 
 假设文章第二节对比了两种提问方式，你可能会得到这样的答复。
 
 > **只看第二节，改访谈提纲前看。** 对照「你会买吗」和「上次你是怎么买的」，看哪种问法能问出实际经历。后半篇只有作者的成交故事，可以跳过。
 
-三个技能都能单独用。装了另外两个技能后，在同一段对话里说「用 fh-note 帮我消化这个区别」或「用 fh-learning 带我系统学访谈」，AI 会沿用已经选好的段落和目标。已经知道要学什么，可以直接从下面任一技能开始。
+能否读取链接取决于你的 AI 助手。只有标题或二手摘要时，它会说明缺少什么。没有合适的片段，就停在筛选建议。选好后，在同一段对话里继续即可，不用重发材料。保存或设置提醒需要你的明确授权。
+
+只想安装阅读漏斗，可以单独运行下面的命令。
+
+```bash
+npx -y skills add itsrichardfu/fh-skills -g --skill fh-reading-filter
+```
 
 ### fh-note 把一条笔记想清楚
 
