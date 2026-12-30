@@ -1,0 +1,4 @@
+interface:
+  display_name: "FH Reading Filter · 阅读漏斗"
+  short_description: "帮你判断文章、视频或播客值不值得看，指出重点和合适的时机"
+  default_prompt: "用 $fh-reading-filter 帮我判断这份材料值不值得看、重点在哪、什么时候看。"
