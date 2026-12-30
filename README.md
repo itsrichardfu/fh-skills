@@ -1,61 +1,36 @@
 # FH Skills
 
-[**fh-note**](skills/fh-note/SKILL.md) 帮你把一条随手记、一段摘录或一次经历整理成自己的知识卡。把原文发给 AI 助手，回答一个问题，就能拿到草稿。没有知识库也能用。
+[**fh-note**](skills/fh-note/SKILL.md) **高频单点笔记内化**　帮你把一条随手记、一段摘录或一次经历整理成自己的知识卡。
 
-[**fh-learning**](skills/fh-learning/SKILL.md) 先帮你想清楚一个问题值不值得现在学，再从你已经会的地方往下讲。每次读一篇，聊一个问题，下一篇怎么讲取决于你的回答。也可以只学长文里最想弄懂的部分。
+[**fh-learning**](skills/fh-learning/SKILL.md) **自适应深度学习**　先帮你想清楚一个问题值不值得现在学，再从你已经会的地方往下讲。
 
 ## 30 秒上手
 
-[用 fh-note 整理一条笔记](#fh-note-把一条笔记想清楚) · [用 fh-learning 学一个主题](#fh-learning-带着问题学)
+**一次装好两个技能。** 在终端运行下面这条命令（需 Node.js），也可以让能执行命令的 AI 助手帮你安装。
+
+```bash
+npx -y skills add itsrichardfu/fh-skills -g --skill fh-note fh-learning
+```
+
+这是全局安装，装好后可以跨项目使用。确认安装前，检查列表里有 `fh-note` 和 `fh-learning`。如果已有同名定制版，先取消，避免覆盖。若提示额外安装 `find-skills`，可以选 `No`。
+
+装好后开一个新对话，按你想做的事选一句试试。两个技能都可以在没有知识库的情况下使用。
 
 ### fh-note 把一条笔记想清楚
 
-只用普通聊天窗口时，直接复制[免安装提示词](skills/fh-note/templates/prompt-only.md)，把最后一行换成你的笔记，发出后跳到第 3 步。
+> 用 fh-note 帮我消化这条笔记。【粘贴你的笔记或摘录，也可以直接写一件刚发生的事】
 
-**1. 安装 fh-note**　把下面这段发给支持安装技能的 AI 助手。
-
-```text
-请帮我安装完整的 fh-note。如果已有同名技能，请保留原版，不要覆盖。
-https://github.com/itsrichardfu/fh-skills/tree/main/skills/fh-note
-```
-
-<details>
-<summary>也可以用一行终端命令安装（需 Node.js）</summary>
-
-```bash
-npx skills add itsrichardfu/fh-skills --skill fh-note
-```
-
-只在当前项目使用就选 `Project`，想跨项目使用就选 `Global`。如有同名定制版，取消覆盖。若提示额外安装 `find-skills`，可以选 `No`。
-
-</details>
-
-**2. 发一条自己的笔记**　装好后开一个新对话，把最后一行替换成你想聊的内容。
-
-```text
-用 fh-note 帮我消化这条笔记。
-
-【粘贴你的笔记或摘录，也可以直接写一件刚发生的事】
-```
-
-**3. 回答一个问题**　用自己的话说说你怎么想。已经决定下次怎么做，就一起写上。只想记下一个发现，也可以直接说暂时不需要行动。
+AI 助手会先问一个问题。用自己的话说说你怎么想。已经决定下次怎么做，就一起写上。只想记下一个发现，也可以直接说暂时不需要行动。
 
 AI 助手会把你的判断、思考过程和原话整理成一张卡，先给你看草稿，再问你想存到哪里。你也可以选「只留在对话」。
 
+只有普通聊天窗口时，可以复制 [fh-note 免安装提示词](skills/fh-note/templates/prompt-only.md)，把最后一行换成你的笔记。
+
 ### fh-learning 带着问题学
 
-1. **安装 fh-learning**　把下面这段发给支持安装技能的 AI 助手。
+> 用 fh-learning 带我学【主题】，我现在卡在【具体问题】。
 
-   ```text
-   请帮我安装完整的 fh-learning。如果已有同名技能，请保留原版，不要覆盖。
-   https://github.com/itsrichardfu/fh-skills/tree/main/skills/fh-learning
-   ```
-
-   用终端安装也可以运行 `npx skills add itsrichardfu/fh-skills --skill fh-learning`（需 Node.js）。
-
-2. **说出想学的主题**　装好后开一个新对话，告诉 AI 助手「用 fh-learning 带我学【主题】，我现在卡在【具体问题】」。想跟读长文就附上材料，说明最想看懂哪一段。
-
-3. **读完回来聊**　连载时，先看推荐的起点，再选讲义存在哪里。读完回来告诉 AI 助手「读完了」，它会结合你的问题问一题。觉得绕就说「简单一点」，有不同意见可以直接反驳。
+连载时，先看推荐的起点，再选讲义存在哪里。每次读一篇，回来告诉 AI 助手「读完了」，它会结合你的问题问一题。下一篇怎么讲取决于你的回答。觉得绕就说「简单一点」，有不同意见可以直接反驳。也可以附上长文，指定只学最想弄懂的部分。
 
 已有知识库，可以指定学习区。没有知识库，默认建议放在 `~/Documents/fh-learning/AI 自适应学习/`。选定后，AI 助手会在这里为每个课题建一个文件夹，例如 `01-课题名/`，里面放学习计划和讲义。也可以只在对话里学。用 fh-learning 把收获整理成知识卡时，先说出你准备怎么做，看过草稿后再单独选保存位置。两个技能都能独立使用。
 
