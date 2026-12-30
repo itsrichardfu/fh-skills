@@ -10,9 +10,11 @@ npx -y skills add itsrichardfu/fh-skills -g --skill "*"
 
 这是全局安装，装好后可以跨项目使用。确认前检查安装列表，已有同名定制版时请先取消，避免覆盖。若提示额外安装 `find-skills`，可以选 `No`。
 
-## 三个技能怎么调用
+## 四个技能怎么调用
 
-装好后开一个新对话，告诉 AI 你想做什么。三个技能都能独立使用，没有知识库也能开始。**想先筛选，发材料时加一句「值得看吗？」** 只发链接不会自动启动阅读漏斗。
+装好后开一个新对话，告诉 AI 你想做什么。筛选、做卡、深学都可以在没有知识库时使用。第四个技能 [fh-vault-organizer](skills/fh-vault-organizer/README.md) 适用于已经按付豪的[《如何搭建好你的极简知识库》](https://xiaobot.net/post/1c2d0aea-8e38-4676-b374-194d73def2c5)教程搭好七区知识库的读者。
+
+**想先筛选，发材料时加一句「值得看吗？」** 只发链接不会自动启动阅读漏斗。
 
 ```mermaid
 flowchart TB
@@ -38,6 +40,7 @@ flowchart TB
 | [先筛选](skills/fh-reading-filter/SKILL.md) | 用 fh-reading-filter 筛一下这三篇，我只有五分钟，先看哪一段？ |
 | [直接做卡](skills/fh-note/SKILL.md) | 用 fh-note 帮我消化这句话，先给我看草稿。 |
 | [直接深学](skills/fh-learning/SKILL.md) | 用 fh-learning 带我练习访谈追问。 |
+| [整理已有知识库](skills/fh-vault-organizer/SKILL.md) | 用 fh-vault-organizer 看看我的项目和资产，先给我看整理前后的区别，不改文件。 |
 | 先筛再做卡 | 先用 fh-reading-filter 挑一个对我有用的观点，再用 fh-note 帮我想透它。 |
 | 先筛再深学 | 先用 fh-reading-filter 找出最值得练的一段，有合适的再用 fh-learning 带我练。 |
 
@@ -112,6 +115,14 @@ AI 助手会把你的判断、思考过程和原话整理成一张卡，先给�
 连载时，先看推荐的起点，再选讲义存在哪里。每次读一篇，回来告诉 AI 助手「读完了」，它会结合你的问题问一题。下一篇怎么讲取决于你的回答。觉得绕就说「简单一点」，有不同意见可以直接反驳。也可以附上长文，指定只学最想弄懂的部分。
 
 已有知识库，可以指定学习区。没有知识库，默认建议放在 `~/Documents/fh-learning/AI 自适应学习/`。选定后，AI 助手会在这里为每个课题建一个文件夹，例如 `01-课题名/`，里面放学习计划和讲义。也可以只在对话里学。用 fh-learning 把收获整理成知识卡时，先说出你准备怎么做，看过草稿后再单独选保存位置。fh-learning 可以独立生成知识卡。
+
+### fh-vault-organizer 帮你整理已经搭好的知识库
+
+> 用 fh-vault-organizer 给参考资料里的一套课程做导读。按我想解决的问题，告诉我先看哪一课、哪一节。先预览，保留逐字稿。
+
+它整理四个区。**项目**指向上次停下来的位置，**资产**把相关卡片按问题串起来，**参考资料**定位到原文，**方法论**按使用场景找到步骤和完成标准。我是谁、未处理原材料和归档保持原样。
+
+项目进度只维护一处。卡片可以先关联，待验证的想法保留原状态。详见[使用说明](skills/fh-vault-organizer/README.md)。本技能基于 [YTruman 的 Better Notes](https://github.com/YTruman/better-notes) 改编，保留[原作者版权声明与 MIT 许可](skills/fh-vault-organizer/LICENSE)。
 
 ## 想参考以前的笔记，怎么做？
 

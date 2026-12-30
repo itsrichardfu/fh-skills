@@ -1,0 +1,4 @@
+interface:
+  display_name: "FH Vault Organizer"
+  short_description: "适用于已按付豪教程搭好七区知识库的读者，整理四类文档"
+  default_prompt: "用 $fh-vault-organizer 先预览指定目录的整理效果。"
