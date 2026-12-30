@@ -3,6 +3,7 @@
 import argparse
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 
@@ -28,7 +29,32 @@ def check_sections(text):
     require([s.strip() for s in headings] == SECTIONS, "请核对五个二级标题及顺序")
 
 
-def check_card(text):
+def check_thoughts(text, *, is_template):
+    parts = re.split(r"^###[ \t]+(.+)$", text, flags=re.M)
+    require(len(parts) > 1 and not parts[0].strip(), "思考过程要先写三级日期标题")
+    seen = set()
+    last = ""
+    for heading, entries in zip(parts[1::2], parts[2::2]):
+        day = heading.strip()
+        require(day not in seen, "同一天的想法请放在同一个日期标题下")
+        seen.add(day)
+        if day != "日期未提供" and not (is_template and day == "YYYY-MM-DD"):
+            try:
+                valid = date.fromisoformat(day).isoformat() == day
+            except ValueError:
+                valid = False
+            require(valid, "日期请用 YYYY-MM-DD，旧记录日期不明可写「日期未提供」")
+            require(day > last, "思考过程按日期从早到晚排列")
+            last = day
+        require(entries.strip(), "日期下缺少思考内容")
+        for line in entries.strip().splitlines():
+            if not line.strip() or line.startswith(("  ", "\t")):
+                continue
+            require(re.match(r"^[-*+]\s+\*\*[^*]+\*\*\s*\S", line),
+                    "每一步思考单独列一条，开头用加粗的短语")
+
+
+def check_card(text, *, is_template=False):
     text = text.strip().replace("\r\n", "\n")
     front = re.match(r"^---\n(.*?)\n---\n", text, re.S)
     require(front, "请保留 Markdown 卡片的 YAML 属性")
@@ -36,7 +62,9 @@ def check_card(text):
         require(re.search(rf"^{name}:[ \t]+\S", front.group(1), re.M), f"请检查属性 {name}")
     body = text[front.end():]
     check_sections(body)
-    review = body.split("## 回顾重点", 1)[-1].split("## 思考过程", 1)[0]
+    sections = re.split(r"^##[ \t]+.+$", body, flags=re.M)
+    review = sections[1]
+    check_thoughts(sections[2], is_template=is_template)
     for label in ("遇到的问题", "核心判断", "失效边界", "状态"):
         require(f"**{label}**" in review, f"回顾重点缺少 {label}")
     if not re.search(r"""^card_type:[ \t]*['"]?洞见['"]?[ \t]*$""", front.group(1), re.M):
@@ -51,8 +79,10 @@ def main():
         if args.stdin:
             check_card(sys.stdin.read())
         else:
-            check_card(template("knowledge-card.md", "markdown"))
-            check_sections(template("prompt-only.md", "text"))
+            check_card(template("knowledge-card.md", "markdown"), is_template=True)
+            prompt = template("prompt-only.md", "text")
+            check_sections(prompt)
+            require("### YYYY-MM-DD" in prompt, "免安装提示词缺少日期分组说明")
     except (OSError, ValueError) as exc:
         parser.exit(1, f"检查未通过：{exc}\n")
     print("格式检查通过。原话、模型出处和写入授权仍需单独核对。")
