@@ -2,6 +2,10 @@
 
 直接把 [首页的指令](README.md#30-秒上手) 发给能访问网络和本地文件的 WorkBuddy 桌面版。每次使用新下载的 main 快照。不会常驻检查更新，也不需要上传笔记。
 
+## 获取当前版本（给 WorkBuddy 执行）
+
+从 [main 最新提交](https://api.github.com/repos/itsrichardfu/fh-skills/commits/main) 读取顶层 sha，或用 Git 查询远端 main。将完整提交号替换到 `https://codeload.github.com/itsrichardfu/fh-skills/zip/<SHA>`，下载并解压到新的临时目录。进入含有安装器和 skills 文件夹的仓库根目录。按提交号下载可避免刚发布时分支 ZIP 仍指向旧内容。无法确认最新提交时请说明，不要把旧包报告为最新版。
+
 ## 安装器怎么工作
 
 在解压目录运行 Python 3.8 或更高版本的 `install-workbuddy.py`。Windows 可用 `py -3 install-workbuddy.py`，Mac 可用 `python3 install-workbuddy.py`。只使用标准库。先确认当前用户的 WorkBuddy 数据目录为 `~/.workbuddy`，如果版本或配置使用其他位置，核实实际路径后按下方备用步骤操作。
@@ -9,7 +13,7 @@
 - 扫描 `skills/` 下的技能，完整复制到用户目录下的 `.workbuddy/skills/<技能名>/`。不改知识库，不执行技能自带脚本。
 - 文件内容相同就登记并跳过。由本安装器登记且未改动的旧版，先备份再更新。仓库下架的技能不会被自动删除。
 - 本地改过、来源不明或同名链接会保留。遇到这种情况，请 WorkBuddy 对比差异，确认后再决定是否替换。备份和核对记录在 `~/.workbuddy/fh-installer/`。需要恢复时请先备份当前版，将指定备份还原到原位置并核验。
-- 下载失败可改用 [GitHub 官方 ZIP 下载地址](https://codeload.github.com/itsrichardfu/fh-skills/zip/refs/heads/main)。权限不足时报告受阻位置。安装器报冲突时不要用备用步骤绕过保护。
+- 下载失败可改用 `https://github.com/itsrichardfu/fh-skills/archive/<SHA>.zip`，同样替换完整提交号。权限不足时报告受阻位置。安装器报冲突时不要用备用步骤绕过保护。
 
 ## 备用步骤（给 WorkBuddy 执行）
 

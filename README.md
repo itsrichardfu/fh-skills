@@ -7,7 +7,7 @@
 **复制下面这一句话，直接发给 WorkBuddy。首次安装和以后更新都用同一句。**
 
 ```text
-请下载并解压 https://github.com/itsrichardfu/fh-skills/archive/refs/heads/main.zip ，用 Python 3 运行包内的 install-workbuddy.py，全局安装或更新所有 FH Skills。没有 Python 就按包内 WORKBUDDY.md 的备用步骤执行。保留本地定制并核验结果。
+请全局安装或更新 https://github.com/itsrichardfu/fh-skills 的全部技能。按 main 最新提交 SHA 下载并解压 ZIP，用 Python 3 运行包内 install-workbuddy.py，无 Python 时按 WORKBUDDY.md 操作。保留本地定制并核验结果。
 ```
 
 每次发送都会重新获取最新版，包含后来新增的技能。无需 Git 或 Node.js。安装后开新对话试用。[查看安装、更新与恢复说明](WORKBUDDY.md)。
