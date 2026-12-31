@@ -2,7 +2,19 @@
 
 ## 30 秒上手
 
-**一条命令，安装仓库里的全部技能。** 在终端运行（需 Node.js），也可以交给能执行命令的 AI 助手。
+### WorkBuddy 用户（Windows / Mac）
+
+**复制下面这一句话，直接发给 WorkBuddy。首次安装和以后更新都用同一句。**
+
+```text
+请下载并解压 https://github.com/itsrichardfu/fh-skills/archive/refs/heads/main.zip ，用 Python 3 运行包内的 install-workbuddy.py，全局安装或更新所有 FH Skills。没有 Python 就按包内 WORKBUDDY.md 的备用步骤执行。保留本地定制并核验结果。
+```
+
+每次发送都会重新获取最新版，包含后来新增的技能。无需 Git 或 Node.js。安装后开新对话试用。[查看安装、更新与恢复说明](WORKBUDDY.md)。
+
+### 其他支持 skills CLI 的工具
+
+在终端运行（需 Node.js），也可以交给能执行命令的 AI 助手。
 
 ```bash
 npx -y skills add itsrichardfu/fh-skills -g --skill "*"
@@ -157,6 +169,8 @@ AI 助手会把你的判断、思考过程和原话整理成一张卡，先给�
 **更新旧卡**　指定想更新的卡片。有新收获才更新。旧卡格式不同时，fh-note 会给出五段式完整预览，fh-learning 会列出原内容对应的五个小节，展开有变化的地方。确认后只改这一张。仅供参考的笔记保持原样。
 
 ## 怎么更新技能？
+
+WorkBuddy 用户请再发一次[首页的安装指令](#30-秒上手)。以下适用于其他工具。
 
 仓库新增技能后，重新运行[同一条安装命令](#30-秒上手)就能选中全部技能。只想更新已经安装的技能时，把下面这段发给 AI 助手。
 
